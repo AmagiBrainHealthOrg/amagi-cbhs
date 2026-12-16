@@ -1,11 +1,22 @@
 const ID = /^[\w-]{11}$/
 const HOSTS = new Set(['youtube.com', 'm.youtube.com', 'youtube-nocookie.com'])
 
-// The video ID from a watch, youtu.be, share, shorts, live or embed link, or a bare ID.
-export function youTubeId(input: string): string | undefined {
+// Whole seconds from a link's time: 90, 90s, 1m30s or 1h2m3s.
+function seconds(time: string | null): number {
+  const parts = time?.match(/^(?:(\d+)h)?(?:(\d+)m)?(?:(\d+)s?)?$/)
+  if (!parts) return 0
+  const [h, m, s] = parts.slice(1).map((part) => Number(part ?? 0))
+  return h * 3600 + m * 60 + s
+}
+
+// The video to store from a watch, youtu.be, share, shorts, live or embed link, or an already
+// stored value: its ID, then ?t=<seconds> when the link has a start time.
+export function youTubeVideo(input: string): string | undefined {
   const value = input.trim()
-  if (ID.test(value)) return value
-  const url = URL.parse(/^[a-z]+:\/\//i.test(value) ? value : `https://${value}`)
+  const bare = /^[\w-]{11}(\?|$)/.test(value)
+  const url = URL.parse(
+    bare ? `https://youtu.be/${value}` : /^[a-z]+:\/\//i.test(value) ? value : `https://${value}`,
+  )
   if (!url) return undefined
   const host = url.hostname.toLowerCase().replace(/^www\./, '')
   let id: string | null | undefined
@@ -19,10 +30,16 @@ export function youTubeId(input: string): string | undefined {
           ? rest
           : undefined
   }
-  return id && ID.test(id) ? id : undefined
+  if (!id || !ID.test(id)) return undefined
+  const start = seconds(url.searchParams.get('t') ?? url.searchParams.get('start'))
+  return start ? `${id}?t=${start}` : id
 }
 
-export const youTubeEmbed = (id: string) =>
-  `https://www.youtube-nocookie.com/embed/${id}?autoplay=1&rel=0`
+// Both take the stored value.
+export function youTubeEmbed(video: string): string {
+  const [id, start] = video.split('?t=')
+  return `https://www.youtube-nocookie.com/embed/${id}?autoplay=1&rel=0${start ? `&start=${start}` : ''}`
+}
 
-export const youTubeThumbnail = (id: string) => `https://i.ytimg.com/vi/${id}/hqdefault.jpg`
+export const youTubeThumbnail = (video: string) =>
+  `https://i.ytimg.com/vi/${video.split('?t=')[0]}/hqdefault.jpg`

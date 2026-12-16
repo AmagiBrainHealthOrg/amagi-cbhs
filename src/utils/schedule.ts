@@ -46,7 +46,7 @@ export type ScheduleSession = {
   end?: string
   venue?: string
   description?: string
-  /** YouTube video ID. */
+  /** YouTube video ID, with ?t=<seconds> when it starts part-way in. */
   video?: string
   registration: RegistrationRoute[]
 }

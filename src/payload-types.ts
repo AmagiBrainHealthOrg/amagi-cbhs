@@ -1320,7 +1320,7 @@ export interface Session {
   venue?: string | null;
   description?: string | null;
   /**
-   * Optional. Paste the YouTube link (a watch, youtu.be or share link). The video then plays wherever the session shows: the schedule, the session page and the country page of its Location (or, for online sessions, its Country). Only the video ID is kept.
+   * Optional. Paste the YouTube link (a watch, youtu.be or share link). The video then plays wherever the session shows: the schedule, the session page and the country page of its Location (or, for online sessions, its Country). To start part-way in, right-click the video on YouTube and choose “Copy video URL at current time”. Only the video ID and start time are kept.
    */
   youtubeVideo?: string | null;
   /**

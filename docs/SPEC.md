@@ -266,7 +266,7 @@ Payload email adapter using Resend (`@payloadcms/email-resend`), on only when `R
 
 `video` block: YouTube or Vimeo URL, rendered with privacy-enhanced embeds (`youtube-nocookie.com`, Vimeo `dnt=1`) behind a click-to-load poster for performance.
 
-Session videos (19 November 2026): pre-recorded relay videos are uploaded unlisted to Amagi's YouTube channel (`@amagihealthltd`) by Tandem, which provides captions and adaptive quality. Editors paste the YouTube link into a session's `youtubeVideo` field. Watch, youtu.be, share, shorts, live and embed links are accepted and only the video ID is stored, and any other link is rejected. Wherever the session appears (the schedule, its country page and `/sessions/[slug]`), it shows the YouTube thumbnail, then loads a 16:9 `youtube-nocookie.com` player when someone presses play. There is no gallery, self-hosting or live streaming.
+Session videos (19 November 2026): pre-recorded relay videos are uploaded unlisted to Amagi's YouTube channel (`@amagihealthltd`) by Tandem, which provides captions and adaptive quality. Editors paste the YouTube link into a session's `youtubeVideo` field. Watch, youtu.be, share, shorts, live and embed links are accepted and any other link is rejected. Only the video ID is stored, plus the start time when the link has one (`<id>?t=<seconds>`), and the player then starts there. Wherever the session appears (the schedule, its country page and `/sessions/[slug]`), it shows the YouTube thumbnail, then loads a 16:9 `youtube-nocookie.com` player when someone presses play. There is no gallery, self-hosting or live streaming.
 
 ### 9.5 Luma (Release 2)
 

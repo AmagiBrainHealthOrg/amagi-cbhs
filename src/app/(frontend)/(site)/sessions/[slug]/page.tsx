@@ -106,7 +106,9 @@ export default async function SessionPage(props: Props) {
             <SessionDescription text={session.description} />
           </p>
         )}
-        {session.youtubeVideo && <SessionVideo id={session.youtubeVideo} title={session.title} />}
+        {session.youtubeVideo && (
+          <SessionVideo video={session.youtubeVideo} title={session.title} />
+        )}
 
         {routes.length > 0 && (
           <section className="session-register" aria-labelledby="register-heading">

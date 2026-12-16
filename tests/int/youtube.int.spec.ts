@@ -2,14 +2,13 @@ import { getPayload, type Payload } from 'payload'
 import { afterAll, beforeAll, describe, expect, it } from 'vitest'
 
 import config from '@/payload.config'
-import { youTubeId } from '@/utils/youtube'
+import { youTubeEmbed, youTubeThumbnail, youTubeVideo } from '@/utils/youtube'
 
 const ID = 'dQw4w9WgXcQ'
 
-describe('youTubeId', () => {
+describe('youTubeVideo', () => {
   it.each([
     `https://www.youtube.com/watch?v=${ID}`,
-    `https://youtube.com/watch?v=${ID}&t=42s`,
     `https://m.youtube.com/watch?feature=share&v=${ID}`,
     `https://youtu.be/${ID}`,
     `https://youtu.be/${ID}?si=abc123`,
@@ -19,7 +18,27 @@ describe('youTubeId', () => {
     `youtube.com/watch?v=${ID}`,
     `  ${ID}  `,
   ])('reads the ID from %s', (link) => {
-    expect(youTubeId(link)).toBe(ID)
+    expect(youTubeVideo(link)).toBe(ID)
+  })
+
+  it.each([
+    [`https://youtu.be/${ID}?t=90`, 90],
+    [`https://youtu.be/${ID}?si=abc123&t=90`, 90],
+    [`https://www.youtube.com/watch?v=${ID}&t=42s`, 42],
+    [`https://www.youtube.com/watch?v=${ID}&t=1h2m3s`, 3723],
+    [`https://www.youtube.com/embed/${ID}?start=15`, 15],
+    [`${ID}?t=90`, 90],
+  ])('keeps the start time from %s', (link, start) => {
+    expect(youTubeVideo(link)).toBe(`${ID}?t=${start}`)
+  })
+
+  it.each(['0', '', 'soon', '-5'])('ignores the start time "%s"', (time) => {
+    expect(youTubeVideo(`https://youtu.be/${ID}?t=${time}`)).toBe(ID)
+  })
+
+  it('starts the player at the stored time', () => {
+    expect(youTubeEmbed(`${ID}?t=90`)).toBe(`${youTubeEmbed(ID)}&start=90`)
+    expect(youTubeThumbnail(`${ID}?t=90`)).toBe(youTubeThumbnail(ID))
   })
 
   it.each([
@@ -31,7 +50,7 @@ describe('youTubeId', () => {
     'not a link',
     '',
   ])('rejects %s', (link) => {
-    expect(youTubeId(link)).toBeUndefined()
+    expect(youTubeVideo(link)).toBeUndefined()
   })
 })
 
@@ -66,6 +85,20 @@ describe('Session YouTube video field', () => {
       },
     })
     expect(session.youtubeVideo).toBe(ID)
+  })
+
+  it('keeps the start time when the session is saved again', async () => {
+    const { id } = await payload.create({
+      collection: 'sessions',
+      data: {
+        title: `${prefix} timed`,
+        slug: '',
+        location,
+        youtubeVideo: `https://youtu.be/${ID}?si=x&t=90`,
+      },
+    })
+    const saved = await payload.update({ collection: 'sessions', id, data: { venue: 'Hall' } })
+    expect(saved.youtubeVideo).toBe(`${ID}?t=90`)
   })
 
   it('rejects links that are not from YouTube', async () => {
