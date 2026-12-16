@@ -5,6 +5,7 @@ import { ActionAreas } from './ActionAreas'
 import { AnchorDay } from './AnchorDay'
 import { CardGrid } from './CardGrid'
 import { Comparison, Funnel, ScaleStrip, Venn } from './Diagrams'
+import { Documents } from './Documents'
 import { DonateBanner } from './DonateBanner'
 import { Events } from './Events'
 import { FaqList } from './FaqList'
@@ -38,6 +39,7 @@ export const pageBlocks: Block[] = [
   Funnel,
   Comparison,
   CardGrid,
+  Documents,
   Accordion,
   ActionAreas,
   SupporterLevels,

@@ -192,6 +192,7 @@ export interface Page {
         | FunnelBlock
         | ComparisonBlock
         | CardGridBlock
+        | DocumentsBlock
         | AccordionBlock
         | ActionAreasBlock
         | SupporterLevelsBlock
@@ -314,7 +315,7 @@ export interface HeroBlock {
 export interface Media {
   id: number;
   /**
-   * Required. Describe the image for people who can’t see it, such as “Dingolé logo” or “Dr Ishtar Govia speaking at a lectern”.
+   * Required. Describe the image for people who can’t see it, such as “Dingolé logo” or “Dr Ishtar Govia speaking at a lectern”. For a PDF, enter its title.
    */
   alt: string;
   _objectKey?: string | null;
@@ -856,6 +857,47 @@ export interface CardGridBlock {
   id?: string | null;
   blockName?: string | null;
   blockType: 'cardGrid';
+}
+/**
+ * This interface was referenced by `Config`'s JSON-Schema
+ * via the `definition` "DocumentsBlock".
+ */
+export interface DocumentsBlock {
+  /**
+   * Small uppercase line above the heading.
+   */
+  kicker?: string | null;
+  heading?: string | null;
+  intro?: string | null;
+  background: 'white' | 'pale' | 'blue';
+  /**
+   * Lets links jump to this section, e.g. "week" for /#week.
+   */
+  anchorId?: string | null;
+  /**
+   * PDFs people can view or download, shown as cards in this order. The section stays hidden until it has one.
+   */
+  items?:
+    | {
+        title: string;
+        /**
+         * Optional.
+         */
+        description?: string | null;
+        /**
+         * PDF files only. Keep each one under 20 MB.
+         */
+        file: number | Media;
+        /**
+         * Optional. A picture for the card, such as the first page. Without one the card shows a document icon.
+         */
+        cover?: (number | null) | Media;
+        id?: string | null;
+      }[]
+    | null;
+  id?: string | null;
+  blockName?: string | null;
+  blockType: 'documents';
 }
 /**
  * This interface was referenced by `Config`'s JSON-Schema
@@ -1673,6 +1715,7 @@ export interface PagesSelect<T extends boolean = true> {
         funnel?: T | FunnelBlockSelect<T>;
         comparison?: T | ComparisonBlockSelect<T>;
         cardGrid?: T | CardGridBlockSelect<T>;
+        documents?: T | DocumentsBlockSelect<T>;
         accordion?: T | AccordionBlockSelect<T>;
         actionAreas?: T | ActionAreasBlockSelect<T>;
         supporterLevels?: T | SupporterLevelsBlockSelect<T>;
@@ -2067,6 +2110,28 @@ export interface CardGridBlockSelect<T extends boolean = true> {
     | {
         label?: T;
         href?: T;
+        id?: T;
+      };
+  id?: T;
+  blockName?: T;
+}
+/**
+ * This interface was referenced by `Config`'s JSON-Schema
+ * via the `definition` "DocumentsBlock_select".
+ */
+export interface DocumentsBlockSelect<T extends boolean = true> {
+  kicker?: T;
+  heading?: T;
+  intro?: T;
+  background?: T;
+  anchorId?: T;
+  items?:
+    | T
+    | {
+        title?: T;
+        description?: T;
+        file?: T;
+        cover?: T;
         id?: T;
       };
   id?: T;

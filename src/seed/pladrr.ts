@@ -161,6 +161,8 @@ export const pladrrPage: RequiredDataFromCollectionSlug<'pages'> = {
       end: 'A realistic programme of further work',
       body: 'The proposed design combines focused working groups with joint discussions. Participants may contribute across themes where their expertise is relevant. Detailed arrangements, including any public lecture or online participation, will be announced once confirmed.',
     },
+    // Hidden until an editor adds a PDF.
+    { blockType: 'documents', heading: 'Documents to download', background: 'white' },
     {
       blockType: 'comparison',
       heading: 'Who the meeting is for',
