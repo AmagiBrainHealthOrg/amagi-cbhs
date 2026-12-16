@@ -153,7 +153,7 @@ export function Schedule({ data }: { data: ScheduleData }) {
         {!online.has(session.locationId) && (
           <p className="schedule-venue">{session.venue ?? 'Venue TBC'}</p>
         )}
-        {session.video && <SessionVideo id={session.video} title={session.title} />}
+        {session.video && <SessionVideo video={session.video} title={session.title} />}
         {session.registration.length > 0 && (
           <div className="schedule-registers">
             {session.registration.map(({ label = 'Register', href, external }) =>

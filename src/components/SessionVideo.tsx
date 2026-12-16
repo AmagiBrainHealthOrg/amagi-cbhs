@@ -6,7 +6,7 @@ import React, { useEffect, useRef, useState } from 'react'
 import { youTubeEmbed, youTubeThumbnail } from '@/utils/youtube'
 
 // A thumbnail until someone presses play, so nothing loads from YouTube before then.
-export function SessionVideo({ id, title }: { id: string; title: string }) {
+export function SessionVideo({ video, title }: { video: string; title: string }) {
   const [playing, setPlaying] = useState(false)
   const frame = useRef<HTMLIFrameElement>(null)
 
@@ -20,7 +20,7 @@ export function SessionVideo({ id, title }: { id: string; title: string }) {
       {playing ? (
         <iframe
           ref={frame}
-          src={youTubeEmbed(id)}
+          src={youTubeEmbed(video)}
           title={`Video: ${title}`}
           allow="accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture; web-share"
           referrerPolicy="strict-origin-when-cross-origin"
@@ -29,7 +29,7 @@ export function SessionVideo({ id, title }: { id: string; title: string }) {
       ) : (
         <button type="button" onClick={() => setPlaying(true)}>
           {/* eslint-disable-next-line @next/next/no-img-element -- YouTube serves it already sized */}
-          <img src={youTubeThumbnail(id)} alt="" loading="lazy" decoding="async" />
+          <img src={youTubeThumbnail(video)} alt="" loading="lazy" decoding="async" />
           <span className="session-video-play">
             <Play aria-hidden="true" />
           </span>

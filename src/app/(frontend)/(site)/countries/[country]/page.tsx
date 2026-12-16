@@ -138,7 +138,7 @@ function SessionCard({ session }: { session: Session }) {
           <Video aria-hidden="true" /> {location.name}
         </p>
       )}
-      {session.youtubeVideo && <SessionVideo id={session.youtubeVideo} title={session.title} />}
+      {session.youtubeVideo && <SessionVideo video={session.youtubeVideo} title={session.title} />}
       {session.description ? (
         <SessionMore
           title={session.title}
