@@ -4,6 +4,7 @@ import { AccordionBlock } from './AccordionBlock'
 import { ActionAreasBlock } from './ActionAreasBlock'
 import { AnchorDayBlock } from './AnchorDayBlock'
 import { CardGridBlock } from './CardGridBlock'
+import { DocumentsBlock } from './DocumentsBlock'
 import { DonateBannerBlock } from './DonateBannerBlock'
 import { EventsBlock } from './EventsBlock'
 import { FaqListBlock } from './FaqListBlock'
@@ -60,6 +61,8 @@ function RenderBlock({ block, blockId, actionAreas }: RenderProps) {
       return <ComparisonBlock block={block} blockId={blockId} />
     case 'cardGrid':
       return <CardGridBlock block={block} blockId={blockId} />
+    case 'documents':
+      return <DocumentsBlock block={block} blockId={blockId} />
     case 'accordion':
       return <AccordionBlock block={block} blockId={blockId} />
     case 'actionAreas':

@@ -18,7 +18,7 @@ export const Media: CollectionConfig = {
       required: true,
       admin: {
         description:
-          'Required. Describe the image for people who can’t see it, such as “Dingolé logo” or “Dr Ishtar Govia speaking at a lectern”.',
+          'Required. Describe the image for people who can’t see it, such as “Dingolé logo” or “Dr Ishtar Govia speaking at a lectern”. For a PDF, enter its title.',
       },
     },
   ],

@@ -62,6 +62,8 @@ import * as migration_20261110_200000_cayman_online_sessions from './20261110_20
 import * as migration_20261115_190000_sessions_cta from './20261115_190000_sessions_cta';
 import * as migration_20261115_210000_cant_join_live_register from './20261115_210000_cant_join_live_register';
 import * as migration_20261119_133812 from './20261119_133812';
+import * as migration_20261216_145110 from './20261216_145110';
+import * as migration_20261216_150000_pladrr_documents from './20261216_150000_pladrr_documents';
 
 export const migrations = [
   {
@@ -382,6 +384,16 @@ export const migrations = [
   {
     up: migration_20261119_133812.up,
     down: migration_20261119_133812.down,
-    name: '20261119_133812'
+    name: '20261119_133812',
+  },
+  {
+    up: migration_20261216_145110.up,
+    down: migration_20261216_145110.down,
+    name: '20261216_145110',
+  },
+  {
+    up: migration_20261216_150000_pladrr_documents.up,
+    down: migration_20261216_150000_pladrr_documents.down,
+    name: '20261216_150000_pladrr_documents',
   },
 ];
