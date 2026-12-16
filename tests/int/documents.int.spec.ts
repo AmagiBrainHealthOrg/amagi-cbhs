@@ -2,12 +2,11 @@ import { getPayload, type Payload } from 'payload'
 import { afterAll, beforeAll, describe, expect, it } from 'vitest'
 
 import config from '@/payload.config'
+import type { Media } from '@/payload-types'
 import { pladrrPage } from '@/seed/pladrr'
 import { fileSize } from '@/utils/fileSize'
 
 const PREFIX = 'documents-int'
-const PNG =
-  'iVBORw0KGgoAAAANSUhEUgAAAAEAAAABCAYAAAAfFcSJAAAADUlEQVR42mNk+M9QDwADhgGAWjR9awAAAABJRU5ErkJggg=='
 
 describe('fileSize', () => {
   it.each([
@@ -27,12 +26,12 @@ describe('fileSize', () => {
 describe('Document gallery', () => {
   let payload: Payload
 
-  const upload = (name: string, mimetype: string, data: Buffer) =>
-    payload.create({
+  // Straight to the database, as CI has no file storage.
+  const media = (filename: string, mimeType: string) =>
+    payload.db.create({
       collection: 'media',
-      data: { alt: `${PREFIX} ${name}` },
-      file: { name: `${PREFIX}-${name}`, mimetype, data, size: data.length },
-    })
+      data: { alt: PREFIX, filename: `${PREFIX}-${filename}`, mimeType },
+    }) as Promise<Media>
   const page = (slug: string, file: number) =>
     payload.create({
       collection: 'pages',
@@ -55,18 +54,18 @@ describe('Document gallery', () => {
       where: { slug: { like: PREFIX } },
       context: { disableRevalidate: true },
     })
-    await payload.delete({ collection: 'media', where: { alt: { like: PREFIX } } })
+    await payload.db.deleteMany({ collection: 'media', where: { alt: { equals: PREFIX } } })
   })
 
   it('takes PDFs', async () => {
-    const { id } = await upload('a.pdf', 'application/pdf', Buffer.from('%PDF-1.4\n%%EOF\n'))
+    const { id } = await media('a.pdf', 'application/pdf')
     const { layout } = await page('pdf', id)
     expect(layout?.[0]).toMatchObject({ items: [{ title: 'One', file: { id } }] })
   })
 
   it('rejects other files', async () => {
-    const { id } = await upload('b.png', 'image/png', Buffer.from(PNG, 'base64'))
-    await expect(page('png', id)).rejects.toThrow()
+    const { id } = await media('b.png', 'image/png')
+    await expect(page('png', id)).rejects.toThrow(/PDF/)
   })
 
   it('sits just above "Who the meeting is for" on the PLADRR page', () => {
